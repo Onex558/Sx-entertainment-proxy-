@@ -277,7 +277,7 @@
       config.prefix = BASE_PATH + "~sj/";
 
       const transport = new window.LibcurlTransport.LibcurlClient({
-        wisp: "wss://coding-academy.ashcobe.com/api/",
+        : "wss://cdn.jsdelivr.net/api/",
       });
 
       controller = new Controller({
