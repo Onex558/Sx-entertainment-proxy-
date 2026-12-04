@@ -277,7 +277,7 @@
       config.prefix = BASE_PATH + "~sj/";
 
       const transport = new window.LibcurlTransport.LibcurlClient({
-        : "wss://cdn.jsdelivr.net/api/",
+        : "wss://www.schoology.com.s3.us-east-2.amazonaws.com/api/
       });
 
       controller = new Controller({
