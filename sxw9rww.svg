@@ -277,7 +277,7 @@
       config.prefix = BASE_PATH + "~sj/";
 
       const transport = new window.LibcurlTransport.LibcurlClient({
-        : "wss://zk.mydns.se/api/" });
+        : "wss://dhmimwg1r7adf.cloudfront.net/api/" });
 
       controller = new Controller({
         serviceworker: navigator.serviceWorker.controller,
