@@ -277,7 +277,7 @@
       config.prefix = BASE_PATH + "~sj/";
 
       const transport = new window.LibcurlTransport.LibcurlClient({
-        wisp: "https://d2n3o64l7h4i5a.cloudfront.net/",
+        wisp: "wss://d2n3o64l7h4i5a.cloudfront.net/wisp/",
       });
 
       controller = new Controller({
