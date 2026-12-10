@@ -16,8 +16,8 @@
     body { font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--tx); display: flex; overflow: hidden; }
     button, input { font-family: inherit; }
     .sidebar { width: var(--sidebar-w); min-width: var(--sidebar-w); height: 100%; background: var(--sidebar); border-right: 1px solid var(--bd); display: flex; flex-direction: column; padding: 18px 12px; gap: 6px; z-index: 20; }
-    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: none; background: transparent; color: var(--tx2); font-size: 14px; font-weight: 500; cursor: pointer; text-align: left; transition: background .15s, color .15s; }
-    .nav-item i { width: 18px; text-align: center; font-size: 15px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: none; background: transparent; color: var(--tx2); font-size: 14px; font-weight: 500; cursor: pointer; text-align: left; }
+    .nav-item i { width: 18px; text-align: center; }
     .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--tx); }
     .nav-item.active { background: #1a1a28; color: var(--tx); box-shadow: inset 0 0 0 1px rgba(165,180,252,0.12); }
     .nav-spacer { flex: 1; }
@@ -29,34 +29,31 @@
     .logo { font-size: 64px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 28px; position: relative; text-shadow: 0 0 40px rgba(200,210,255,0.25); }
     .logo::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 42px; height: 3px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #c7d2fe, transparent); border-radius: 2px; }
     .search-bar { width: min(560px, 100%); display: flex; align-items: center; background: #14141c; border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; padding: 6px 6px 6px 18px; gap: 10px; margin-bottom: 36px; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
-    .search-bar i { color: var(--tx3); font-size: 14px; }
+    .search-bar i { color: var(--tx3); }
     .search-bar input { flex: 1; background: transparent; border: none; outline: none; color: var(--tx); font-size: 15px; height: 40px; }
     .search-bar input::placeholder { color: var(--tx3); }
     .launch-btn { background: #e8e8f0; color: #111; border: none; border-radius: 999px; padding: 0 22px; height: 40px; font-weight: 600; font-size: 14px; cursor: pointer; }
-    .launch-btn:hover { opacity: 0.9; }
-    .launch-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .fav-grid { display: flex; flex-wrap: wrap; gap: 18px 22px; justify-content: center; max-width: 640px; }
     .fav { width: 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; position: relative; background: none; border: none; color: var(--tx2); font-size: 12px; }
-    .fav-icon { width: 56px; height: 56px; border-radius: 16px; background: #15151e; border: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; font-size: 22px; transition: transform .15s, border-color .15s; }
-    .fav:hover .fav-icon { transform: translateY(-2px); border-color: rgba(165,180,252,0.25); background: #1a1a26; }
+    .fav-icon { width: 56px; height: 56px; border-radius: 16px; background: #15151e; border: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .fav:hover .fav-icon { transform: translateY(-2px); border-color: rgba(165,180,252,0.25); }
     .fav-label { max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .fav .del { position: absolute; top: -4px; right: 4px; width: 18px; height: 18px; border-radius: 50%; background: #3a1520; color: #f87171; border: none; font-size: 10px; cursor: pointer; display: none; align-items: center; justify-content: center; }
     .fav:hover .del { display: flex; }
-    .fav.add .fav-icon { color: var(--tx3); font-size: 20px; }
+    .fav.add .fav-icon { color: var(--tx3); }
     .about-blank-btn { margin-top: 28px; background: #14141c; border: 1px solid rgba(255,255,255,0.08); color: var(--tx2); border-radius: 999px; padding: 10px 20px; font-size: 13px; cursor: pointer; }
-    .about-blank-btn:hover { color: var(--tx); }
     .err { margin-top: 16px; color: var(--err); font-size: 13px; text-align: center; max-width: 520px; white-space: pre-wrap; }
     .err code { display: block; margin-top: 6px; color: var(--tx3); font-size: 11px; font-family: ui-monospace, monospace; }
-    #view-games { padding: 28px 32px; background: var(--bg); }
+    #view-games { padding: 28px 32px; }
     .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
     .page-head h2 { font-size: 22px; font-weight: 600; }
     .page-head input { background: var(--panel); border: 1px solid var(--bd); border-radius: 999px; padding: 0 16px; height: 38px; color: var(--tx); width: 220px; outline: none; }
     .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
-    .game-card { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform .15s; text-align: left; color: inherit; padding: 0; }
+    .game-card { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; overflow: hidden; cursor: pointer; text-align: left; color: inherit; padding: 0; }
     .game-card:hover { transform: translateY(-3px); border-color: rgba(165,180,252,0.3); }
     .game-card img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #1a1a24; display: block; }
     .game-card span { display: block; padding: 10px; font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #view-settings { padding: 28px 32px; background: var(--bg); overflow: auto; }
+    #view-settings { padding: 28px 32px; overflow: auto; }
     .settings-card { background: var(--panel); border: 1px solid var(--bd); border-radius: 16px; padding: 20px 22px; max-width: 640px; margin-bottom: 16px; }
     .settings-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .settings-card h3 i { color: var(--ac); }
@@ -74,29 +71,27 @@
     .wisp-lat { font-size: 11px; color: var(--tx3); font-family: ui-monospace, monospace; min-width: 52px; text-align: right; }
     .row-flex { display: flex; gap: 8px; }
     .row-flex input { flex: 1; background: var(--bg); border: 1px solid var(--bd); border-radius: 10px; padding: 0 12px; height: 40px; color: var(--tx); font-size: 13px; font-family: ui-monospace, monospace; outline: none; }
-    .btn { background: var(--ac2); color: #0b0b12; border: none; border-radius: 10px; padding: 0 16px; height: 40px; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .btn { background: var(--ac2); color: #0b0b12; border: none; border-radius: 10px; padding: 0 16px; height: 40px; font-weight: 600; font-size: 13px; cursor: pointer; }
     .btn.ghost { background: transparent; color: var(--tx2); border: 1px solid var(--bd); }
-    .btn.ghost:hover { color: var(--tx); background: rgba(255,255,255,0.03); }
     .active-line { font-size: 12px; color: var(--tx3); margin-top: 12px; }
     .active-line strong { color: var(--ac); font-weight: 500; }
-    #frameWrap { display: none; position: absolute; inset: 0; z-index: 30; background: #0a0a0e; flex-direction: column; }
-    #frameWrap.open { display: flex; }
+    #sj-frame-wrapper { display: none; position: absolute; inset: 0; z-index: 30; background: #111; flex-direction: column; }
+    #sj-frame-wrapper.open { display: flex; }
     .browser-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #101018; border-bottom: 1px solid var(--bd); }
     .browser-bar button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--bd); background: #16161f; color: var(--tx2); cursor: pointer; }
-    .browser-bar button:hover { color: var(--tx); }
-    .browser-url { flex: 1; height: 36px; background: #0c0c12; border: 1px solid var(--bd); border-radius: 10px; color: var(--tx2); font-size: 13px; font-family: ui-monospace, monospace; padding: 0 12px; line-height: 36px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #sjFrame { flex: 1; width: 100%; border: none; background: #111; }
+    #sj-frame-url { flex: 1; height: 36px; background: #0c0c12; border: 1px solid var(--bd); border-radius: 10px; color: var(--tx2); font-size: 13px; font-family: ui-monospace, monospace; padding: 0 12px; line-height: 36px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #sj-frame { border: none; flex: 1; width: 100%; height: 100%; background: #111; }
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; align-items: center; justify-content: center; }
     .modal-bg.open { display: flex; }
     .modal { background: var(--panel); border: 1px solid var(--bd); border-radius: 16px; padding: 22px; width: min(400px, 92vw); }
-    .modal h3 { margin-bottom: 14px; font-size: 16px; }
+    .modal h3 { margin-bottom: 14px; }
     .modal label { display: block; font-size: 12px; color: var(--tx3); margin-bottom: 4px; }
     .modal input { width: 100%; height: 40px; background: var(--bg); border: 1px solid var(--bd); border-radius: 10px; color: var(--tx); padding: 0 12px; margin-bottom: 12px; outline: none; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
     @media (max-width: 720px) {
       .sidebar { width: 64px; min-width: 64px; }
       .nav-item span { display: none; }
-      .nav-item { justify-content: center; padding: 12px; }
+      .nav-item { justify-content: center; }
       .logo { font-size: 44px; }
     }
   </style>
@@ -113,14 +108,15 @@
   <div class="main">
     <section id="view-home" class="view active">
       <div class="logo">Purge</div>
-      <form class="search-bar" id="navForm">
+      <form class="search-bar" id="sj-form">
         <i class="fas fa-search"></i>
-        <input id="address" type="text" placeholder="Search or enter URL..." autocomplete="off" />
+        <input id="sj-address" type="text" placeholder="Search or enter URL..." autocomplete="off" />
+        <input id="sj-search-engine" value="https://www.google.com/search?q=%s" type="hidden" />
         <button type="submit" class="launch-btn" id="goBtn">Launch</button>
       </form>
       <div class="fav-grid" id="favGrid"></div>
       <button type="button" class="about-blank-btn" id="aboutBlankBtn">Open in About:Blank</button>
-      <div class="err" id="errorBox"></div>
+      <div class="err"><p id="sj-error"></p><pre id="sj-error-code"></pre></div>
     </section>
 
     <section id="view-games" class="view">
@@ -135,7 +131,7 @@
       <div class="page-head"><h2><i class="fas fa-gear" style="color:var(--ac);margin-right:8px;"></i>Settings</h2></div>
       <div class="settings-card">
         <h3><i class="fas fa-network-wired"></i> Wisp Server</h3>
-        <p class="hint">Pick a Wisp endpoint. BestSpark is primary. Add a custom wss:// URL anytime.</p>
+        <p class="hint">Default is BestSpark (your proxy). Switch or add a custom wss:// endpoint.</p>
         <div class="wisp-list" id="wispList"></div>
         <div class="row-flex">
           <input id="customWisp" type="text" placeholder="wss://your-server.com/wisp/" spellcheck="false" />
@@ -143,24 +139,14 @@
         </div>
         <div class="active-line">Active: <strong id="activeWispLabel">—</strong></div>
       </div>
-      <div class="settings-card">
-        <h3><i class="fas fa-globe"></i> Proxy / Browser</h3>
-        <p class="hint">Uses Scramjet + Libcurl over Wisp (same stack as your working proxy). No sw.js file needed — service worker is built into this page. Serve over http(s), not file://.</p>
-        <div class="row-flex">
-          <button type="button" class="btn ghost" id="testWispBtn">Test active Wisp</button>
-          <button type="button" class="btn ghost" id="resetFavBtn">Reset favorites</button>
-        </div>
-        <div class="active-line" id="proxyStatus">Proxy status: ready</div>
-      </div>
     </section>
 
-    <div id="frameWrap">
+    <div id="sj-frame-wrapper">
       <div class="browser-bar">
         <button type="button" id="frameClose" title="Close"><i class="fas fa-times"></i></button>
-        <button type="button" id="frameReload" title="Reload"><i class="fas fa-rotate-right"></i></button>
-        <div class="browser-url" id="frameUrl"></div>
+        <div id="sj-frame-url"></div>
       </div>
-      <iframe id="sjFrame"></iframe>
+      <iframe id="sj-frame"></iframe>
     </div>
   </div>
 
@@ -183,12 +169,10 @@
   <script src="https://unpkg.com/@mercuryworkshop/libcurl-transport@2.0.5/dist/index.js"></script>
   <script>
   "use strict";
-  const $ = (id) => document.getElementById(id);
+
+  // ===== YOUR PROXY (Scramjet + BestSpark) — Purge shell around it =====
   const BASE_PATH = location.pathname.replace(/\/[^\/]*$/, "/") || "/";
-  const SEARCH_ENGINE = "https://www.google.com/search?q=%s";
-  const LS_WISP = "purge:wisp";
-  const LS_CUSTOM = "purge:customWisps";
-  const LS_FAVS = "purge:favs";
+  const swAllowedHostnames = ["localhost", "127.0.0.1"];
 
   const BUILTIN_WISPS = [
     { name: "BestSpark (primary)", url: "wss://bestspark.org/wisp/" },
@@ -197,6 +181,10 @@
     { name: "Holy Unblocker", url: "wss://holyubofficial.net/wisp/" },
     { name: "Rammerhead", url: "wss://rammerhead.org/wisp/" },
   ];
+
+  const LS_WISP = "purge:wisp";
+  const LS_CUSTOM = "purge:customWisps";
+  const LS_FAVS = "purge:favs";
 
   const DEFAULT_FAVS = [
     { name: "YouTube", url: "https://www.youtube.com", icon: "fa-brands fa-youtube", color: "#ff0033" },
@@ -213,34 +201,179 @@
     { title: "Bowmasters", image: "https://cdn.statically.io/gh/gn-math/covers/main/0.png", link: "https://raw.githubusercontent.com/gn-math/html/main/0-base2.html" },
     { title: "OvO", image: "https://cdn.statically.io/gh/gn-math/covers/main/1.png", link: "https://raw.githubusercontent.com/gn-math/html/main/1-base2.html" },
     { title: "OvO 2", image: "https://cdn.statically.io/gh/gn-math/covers/main/2.png", link: "https://raw.githubusercontent.com/gn-math/html/main/2-base3.html" },
-    { title: "OvO 3 Dimensions", image: "https://cdn.statically.io/gh/gn-math/covers/main/3.png", link: "https://raw.githubusercontent.com/gn-math/html/main/3-base3.html" },
     { title: "Gladihoppers", image: "https://cdn.statically.io/gh/gn-math/covers/main/4.png", link: "https://raw.githubusercontent.com/gn-math/html/main/4-base3.html" },
     { title: "Ice Dodo", image: "https://cdn.statically.io/gh/gn-math/covers/main/5.png", link: "https://raw.githubusercontent.com/gn-math/html/main/5-base2.html" },
     { title: "Block Blast", image: "https://cdn.statically.io/gh/gn-math/covers/main/6.png", link: "https://raw.githubusercontent.com/gn-math/html/main/6-base3.html" },
     { title: "Jetpack Joyride", image: "https://cdn.statically.io/gh/gn-math/covers/main/7.png", link: "https://raw.githubusercontent.com/gn-math/html/main/7-base3.html" },
     { title: "Friday Night Funkin", image: "https://cdn.statically.io/gh/gn-math/covers/main/8.png", link: "https://raw.githubusercontent.com/gn-math/html/main/8-base2.html" },
-    { title: "Sprunki", image: "https://cdn.statically.io/gh/gn-math/covers/main/9.png", link: "https://raw.githubusercontent.com/gn-math/html/main/9-base2.html" },
     { title: "Temple Run 2", image: "https://cdn.statically.io/gh/gn-math/covers/main/10.png", link: "https://raw.githubusercontent.com/gn-math/html/main/10-base2.html" },
-    { title: "Stickman Hook", image: "https://cdn.statically.io/gh/gn-math/covers/main/11.png", link: "https://raw.githubusercontent.com/gn-math/html/main/11-base2.html" },
     { title: "Slope", image: "https://cdn.statically.io/gh/gn-math/covers/main/18.png", link: "https://raw.githubusercontent.com/gn-math/html/main/18-base2.html" },
     { title: "Subway Surfers", image: "https://cdn.statically.io/gh/gn-math/covers/main/19.png", link: "https://raw.githubusercontent.com/gn-math/html/main/19-base2.html" },
     { title: "Retro Bowl", image: "https://cdn.statically.io/gh/gn-math/covers/main/22.png", link: "https://raw.githubusercontent.com/gn-math/html/main/22-base2.html" },
-    { title: "Moto X3M", image: "https://cdn.statically.io/gh/gn-math/covers/main/24.png", link: "https://raw.githubusercontent.com/gn-math/html/main/24-base2.html" },
   ];
 
-  let wispList = [], activeWisp = null, controller = null, frame = null, lastUrl = "", registration = null;
+  const $ = (id) => document.getElementById(id);
+  const form = $("sj-form");
+  const address = $("sj-address");
+  const searchEngine = $("sj-search-engine");
+  const frameWrapper = $("sj-frame-wrapper");
+  const frameElement = $("sj-frame");
+  const frameUrl = $("sj-frame-url");
+  const error = $("sj-error");
+  const errorCode = $("sj-error-code");
+
+  let controller = null;
+  let frame = null;
+  let activeWisp = null;
+  let wispList = [];
 
   function search(input, template) {
-    try { return new URL(input).toString(); } catch (_) {}
-    try { const url = new URL("http://" + input); if (url.hostname.includes(".")) return url.toString(); } catch (_) {}
+    try { return new URL(input).toString(); } catch (err) {}
+    try {
+      const url = new URL("http://" + input);
+      if (url.hostname.includes(".")) return url.toString();
+    } catch (err) {}
     return template.replace("%s", encodeURIComponent(input));
   }
-  function loadJSON(key, fallback) {
-    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (_) { return fallback; }
-  }
-  function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} }
 
-  // views
+  function getActiveWispUrl() {
+    try { return localStorage.getItem(LS_WISP) || "wss://bestspark.org/wisp/"; }
+    catch (_) { return "wss://bestspark.org/wisp/"; }
+  }
+  function setActiveWispUrl(url) {
+    try { localStorage.setItem(LS_WISP, url); } catch (_) {}
+  }
+  function loadCustomWisps() {
+    try {
+      const a = JSON.parse(localStorage.getItem(LS_CUSTOM) || "[]");
+      return Array.isArray(a) ? a.filter((x) => x && x.url) : [];
+    } catch (_) { return []; }
+  }
+  function saveCustomWisps(list) {
+    try { localStorage.setItem(LS_CUSTOM, JSON.stringify(list)); } catch (_) {}
+  }
+
+  // YOUR registerSW — but SW code is inlined (no sw.js file)
+  async function registerSW() {
+    if (!navigator.serviceWorker) {
+      if (location.protocol !== "https:" && !swAllowedHostnames.includes(location.hostname))
+        throw new Error("Service workers cannot be registered without https.");
+      throw new Error("Your browser doesn't support service workers.");
+    }
+    const swCode = 'self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()));self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));';
+    const blobUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
+    await navigator.serviceWorker.register(blobUrl, {
+      scope: BASE_PATH,
+      updateViaCache: "none",
+    });
+  }
+
+  // YOUR initController — wisp from selector (default BestSpark)
+  async function initController() {
+    controller = null;
+    frame = null;
+
+    const { Controller, config } = window.$scramjetController;
+
+    config.scramjetPath = location.origin + BASE_PATH + "scj/scj.js";
+    config.wasmPath = location.origin + BASE_PATH + "scj/scj.wasm";
+    config.injectPath = location.origin + BASE_PATH + "controller/controller.inject.js";
+    config.prefix = BASE_PATH + "~sj/";
+
+    const transport = new window.LibcurlTransport.LibcurlClient({
+      wisp: activeWisp ? activeWisp.url : getActiveWispUrl(),
+    });
+
+    const sw = navigator.serviceWorker.controller;
+    if (!sw) throw new Error("Service worker not controlling page yet — refresh once.");
+
+    controller = new Controller({
+      serviceworker: sw,
+      transport,
+    });
+    await controller.wait();
+
+    frame = controller.createFrame(frameElement);
+    if (!frame) throw new Error("createFrame returned null — is the iframe element in the DOM?");
+  }
+
+  // YOUR navigate
+  async function navigate(url) {
+    if (!url.startsWith("http")) url = "https://" + url;
+    if (!frame) await initController();
+    await frame.go(url);
+    frameUrl.textContent = url;
+    frameWrapper.classList.add("open");
+    frameWrapper.style.display = "flex";
+  }
+
+  function showErrorScreen(msg, details) {
+    frameWrapper.classList.remove("open");
+    frameWrapper.style.display = "none";
+    error.textContent = msg;
+    errorCode.textContent = details || "";
+  }
+
+  // form submit = YOUR flow
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (address.value == "") { alert("Please type your search/URL."); return; }
+    const url = search(address.value, searchEngine.value);
+    error.textContent = "";
+    errorCode.textContent = "";
+    try {
+      await registerSW();
+    } catch (err) {
+      error.textContent = "Failed to register service worker.";
+      errorCode.textContent = err.toString();
+      throw err;
+    }
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((resolve) =>
+        navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true })
+      );
+    }
+    try {
+      await navigate(url);
+    } catch (err) {
+      showErrorScreen(err.message, err.stack);
+    }
+  });
+
+  async function openUrl(raw) {
+    address.value = raw;
+    const url = search(raw, searchEngine.value);
+    error.textContent = "";
+    errorCode.textContent = "";
+    try {
+      await registerSW();
+      if (!navigator.serviceWorker.controller) {
+        await new Promise((resolve) =>
+          navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true })
+        );
+      }
+      await navigate(url);
+    } catch (err) {
+      showErrorScreen(err.message, err.stack);
+    }
+  }
+
+  $("frameClose").onclick = () => {
+    frameWrapper.classList.remove("open");
+    frameWrapper.style.display = "none";
+  };
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.ctrlKey && ev.shiftKey && ev.code == "KeyZ") {
+      if (frameWrapper) { frameWrapper.classList.remove("open"); frameWrapper.style.display = "none"; }
+    }
+    if (ev.key === "Escape") {
+      frameWrapper.classList.remove("open");
+      frameWrapper.style.display = "none";
+    }
+  });
+
+  // UI: views
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
@@ -251,20 +384,29 @@
   });
 
   // favorites
-  function getFavs() { const f = loadJSON(LS_FAVS, null); return Array.isArray(f) ? f : DEFAULT_FAVS.slice(); }
-  function setFavs(list) { saveJSON(LS_FAVS, list); renderFavs(); }
+  function getFavs() {
+    try {
+      const f = JSON.parse(localStorage.getItem(LS_FAVS) || "null");
+      return Array.isArray(f) ? f : DEFAULT_FAVS.slice();
+    } catch (_) { return DEFAULT_FAVS.slice(); }
+  }
+  function setFavs(list) {
+    try { localStorage.setItem(LS_FAVS, JSON.stringify(list)); } catch (_) {}
+    renderFavs();
+  }
   function renderFavs() {
-    const grid = $("favGrid"); grid.innerHTML = "";
+    const grid = $("favGrid");
+    grid.innerHTML = "";
     getFavs().forEach((f, idx) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "fav";
-      b.innerHTML = '<span class="fav-icon"><i></i></span><span class="fav-label"></span><button type="button" class="del" title="Remove"><i class="fas fa-trash"></i></button>';
-      const icon = b.querySelector(".fav-icon i");
+      b.innerHTML = '<span class="fav-icon"><i></i></span><span class="fav-label"></span><button type="button" class="del"><i class="fas fa-trash"></i></button>';
+      const icon = b.querySelector("i");
       icon.className = f.icon || "fa-solid fa-globe";
       icon.style.color = f.color || "var(--ac)";
       b.querySelector(".fav-label").textContent = f.name;
-      b.addEventListener("click", (e) => { if (e.target.closest(".del")) return; navigateTo(f.url); });
-      b.querySelector(".del").addEventListener("click", (e) => { e.stopPropagation(); const list = getFavs(); list.splice(idx, 1); setFavs(list); });
+      b.onclick = (e) => { if (e.target.closest(".del")) return; openUrl(f.url); };
+      b.querySelector(".del").onclick = (e) => { e.stopPropagation(); const list = getFavs(); list.splice(idx, 1); setFavs(list); };
       grid.appendChild(b);
     });
     const add = document.createElement("button");
@@ -284,44 +426,32 @@
     setFavs(list);
     $("favModal").classList.remove("open");
   };
-  $("resetFavBtn").onclick = () => { if (confirm("Reset favorites to defaults?")) setFavs(DEFAULT_FAVS.slice()); };
+  $("aboutBlankBtn").onclick = () => {
+    const w = window.open("about:blank", "_blank");
+    if (!w) return;
+    w.document.open(); w.document.write(document.documentElement.outerHTML); w.document.close();
+  };
 
-  // wisp (from your proxy)
-  function loadCustomWisps() {
-    const a = loadJSON(LS_CUSTOM, []);
-    return Array.isArray(a) ? a.filter((x) => x && x.url) : [];
-  }
-  function getActiveWispUrl() {
-    try { return localStorage.getItem(LS_WISP) || BUILTIN_WISPS[0].url; }
-    catch (_) { return BUILTIN_WISPS[0].url; }
-  }
-  function setActiveWispUrl(url) {
-    try { localStorage.setItem(LS_WISP, url); } catch (_) {}
-  }
-  function probeWisp(url, timeoutMs = 4000) {
+  // wisp UI
+  function probeWisp(url) {
     return new Promise((resolve) => {
-      let done = false;
+      let done = false, ws;
       const finish = (ok, ms) => { if (done) return; done = true; try { ws.close(); } catch (_) {} resolve({ ok, ms }); };
       const t0 = performance.now();
-      let ws;
       try { ws = new WebSocket(url); } catch (_) { finish(false, 0); return; }
-      const timer = setTimeout(() => finish(false, Math.round(performance.now() - t0)), timeoutMs);
+      const timer = setTimeout(() => finish(false, Math.round(performance.now() - t0)), 4000);
       ws.onopen = () => { clearTimeout(timer); finish(true, Math.round(performance.now() - t0)); };
       ws.onerror = () => { clearTimeout(timer); finish(false, Math.round(performance.now() - t0)); };
-      ws.onclose = () => { clearTimeout(timer); if (!done) finish(false, Math.round(performance.now() - t0)); };
     });
   }
   function rebuildWispList() {
     const customs = loadCustomWisps();
-    wispList = [...BUILTIN_WISPS.map((w) => ({ ...w, builtin: true })), ...customs.map((w) => ({ ...w, builtin: false }))];
+    wispList = [...BUILTIN_WISPS, ...customs];
     const saved = getActiveWispUrl();
     activeWisp = wispList.find((w) => w.url === saved) || wispList[0];
     setActiveWispUrl(activeWisp.url);
-    renderWispList();
-    $("activeWispLabel").textContent = activeWisp.name + " · " + activeWisp.url;
-  }
-  function renderWispList() {
-    const el = $("wispList"); el.innerHTML = "";
+    const el = $("wispList");
+    el.innerHTML = "";
     wispList.forEach((w, idx) => {
       const row = document.createElement("div");
       row.className = "wisp-row" + (w.url === activeWisp.url ? " selected" : "");
@@ -332,173 +462,47 @@
         activeWisp = w; setActiveWispUrl(w.url); controller = null; frame = null;
         document.querySelectorAll(".wisp-row").forEach((r, i) => r.classList.toggle("selected", i === idx));
         $("activeWispLabel").textContent = w.name + " · " + w.url;
-        $("proxyStatus").textContent = "Proxy status: Wisp changed — reconnects on next launch";
       };
       el.appendChild(row);
-      const dot = row.querySelector("[data-dot]"); const lat = row.querySelector(".wisp-lat");
+      const dot = row.querySelector("[data-dot]");
+      const lat = row.querySelector(".wisp-lat");
       dot.classList.add("ping");
-      probeWisp(w.url).then(({ ok, ms }) => { dot.classList.remove("ping"); dot.classList.add(ok ? "ok" : "fail"); lat.textContent = ok ? ms + " ms" : "fail"; });
+      probeWisp(w.url).then(({ ok, ms }) => {
+        dot.classList.remove("ping");
+        dot.classList.add(ok ? "ok" : "fail");
+        lat.textContent = ok ? ms + " ms" : "fail";
+      });
     });
+    $("activeWispLabel").textContent = activeWisp.name + " · " + activeWisp.url;
   }
   $("addCustomWisp").onclick = () => {
     let url = ($("customWisp").value || "").trim();
     if (!url) return;
     if (!url.endsWith("/")) url += "/";
-    if (!/^wss?:\/\//i.test(url)) { alert("Wisp URL must start with wss:// or ws://"); return; }
+    if (!/^wss?:\/\//i.test(url)) { alert("Must start with wss://"); return; }
     const customs = loadCustomWisps();
-    if (customs.some((c) => c.url === url) || BUILTIN_WISPS.some((b) => b.url === url)) { alert("Already in list"); return; }
-    let name = "Custom"; try { name = "Custom · " + new URL(url).host; } catch (_) {}
-    customs.push({ name, url }); saveJSON(LS_CUSTOM, customs); $("customWisp").value = ""; rebuildWispList();
+    if (customs.some((c) => c.url === url) || BUILTIN_WISPS.some((b) => b.url === url)) return;
+    let name = "Custom";
+    try { name = "Custom · " + new URL(url).host; } catch (_) {}
+    customs.push({ name, url });
+    saveCustomWisps(customs);
+    $("customWisp").value = "";
+    rebuildWispList();
   };
-  $("testWispBtn").onclick = async () => {
-    $("proxyStatus").textContent = "Proxy status: testing…";
-    const { ok, ms } = await probeWisp(activeWisp.url);
-    $("proxyStatus").textContent = ok ? "Proxy status: Wisp OK (" + ms + " ms)" : "Proxy status: Wisp failed";
-  };
-
-  function showError(msg, details) {
-    $("errorBox").innerHTML = (msg || "") + (details ? "<code>" + String(details).replace(/</g, "&lt;") + "</code>" : "");
-  }
-  function clearError() { $("errorBox").textContent = ""; }
-
-  // --- proxy engine from your Scramjet page (fixed null SW) ---
-  // Inline SW — no external sw.js file
-  const INLINE_SW = `
-    self.addEventListener("install", (e) => { e.waitUntil(self.skipWaiting()); });
-    self.addEventListener("activate", (e) => { e.waitUntil(self.clients.claim()); });
-    self.addEventListener("fetch", (event) => {
-      // pass-through; Scramjet controller talks via postMessage
-    });
-  `;
-
-  async function ensureServiceWorker() {
-    if (location.protocol === "file:") {
-      throw new Error("Opened as file://. Run a local server:\n  python -m http.server 8080\nthen open http://localhost:8080/purge.html\n(No sw.js needed — SW is built-in.)");
-    }
-    if (!("serviceWorker" in navigator)) throw new Error("Service workers are required (use Chrome/Edge/Firefox over http/https).");
-
-    // Prefer an already-controlling worker
-    if (navigator.serviceWorker.controller) {
-      registration = await navigator.serviceWorker.getRegistration();
-      return navigator.serviceWorker.controller;
-    }
-
-    const blob = new Blob([INLINE_SW], { type: "application/javascript" });
-    const blobUrl = URL.createObjectURL(blob);
-
-    try {
-      registration = await navigator.serviceWorker.register(blobUrl, {
-        scope: BASE_PATH,
-        updateViaCache: "none",
-      });
-    } catch (e) {
-      // Blob SW scope can fail on some hosts — fall back to data URL style via same-origin empty handler
-      throw new Error("Could not register built-in service worker.\n" + (e.message || e) + "\nRefresh once after first load.");
-    }
-
-    await navigator.serviceWorker.ready;
-    // claim clients
-    if (registration.active) {
-      try { registration.active.postMessage({ type: "claim" }); } catch (_) {}
-    }
-
-    let sw = navigator.serviceWorker.controller || registration.active || registration.installing || registration.waiting;
-    if (!navigator.serviceWorker.controller) {
-      await new Promise((resolve) => {
-        const t = setTimeout(resolve, 3000);
-        navigator.serviceWorker.addEventListener("controllerchange", () => { clearTimeout(t); resolve(); }, { once: true });
-      });
-      sw = navigator.serviceWorker.controller || registration.active;
-    }
-    if (!sw) throw new Error("Service worker registered but not active yet. Refresh once, then Launch again.");
-    return sw;
-  }
-
-  async function initController() {
-    if (!window.$scramjetController) throw new Error("Scramjet controller scripts did not load. Check CDN / network.");
-    if (!window.LibcurlTransport) throw new Error("Libcurl transport did not load.");
-
-    const sw = await ensureServiceWorker();
-    const { Controller, config } = window.$scramjetController;
-
-    if (config) {
-      config.scramjetPath = location.origin + BASE_PATH + "scj/scj.js";
-      config.wasmPath = location.origin + BASE_PATH + "scj/scj.wasm";
-      config.injectPath = location.origin + BASE_PATH + "controller/controller.inject.js";
-      config.prefix = BASE_PATH + "~sj/";
-    }
-
-    const wispUrl = activeWisp ? activeWisp.url : getActiveWispUrl();
-    const transport = new window.LibcurlTransport.LibcurlClient({ wisp: wispUrl });
-
-    // never pass null — avoids postMessage crash
-    controller = new Controller({ serviceworker: sw, transport });
-    await controller.wait();
-
-    frame = controller.createFrame($("sjFrame"));
-    if (!frame) throw new Error("createFrame returned null");
-  }
-
-  async function navigate(url) {
-    clearError();
-    lastUrl = url;
-    $("frameUrl").textContent = url;
-    if (!frame) await initController();
-    await frame.go(url);
-    $("frameWrap").classList.add("open");
-    $("proxyStatus").textContent = "Proxy status: browsing via " + (activeWisp && activeWisp.name);
-  }
-
-  async function navigateTo(raw) {
-    const url = search(String(raw || "").trim(), SEARCH_ENGINE);
-    if (!url) return;
-    $("goBtn").disabled = true;
-    try { await navigate(url); }
-    catch (err) { showError(err.message || String(err), err.stack); }
-    finally { $("goBtn").disabled = false; }
-  }
-
-  $("navForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    navigateTo($("address").value);
-  });
-
-  $("frameClose").onclick = () => {
-    $("frameWrap").classList.remove("open");
-    try { $("sjFrame").src = "about:blank"; } catch (_) {}
-  };
-  $("frameReload").onclick = async () => {
-    if (!lastUrl) return;
-    try {
-      if (frame) await frame.go(lastUrl);
-      else await navigate(lastUrl);
-    } catch (err) { showError(err.message || String(err), err.stack); }
-  };
-
-  $("aboutBlankBtn").onclick = () => {
-    const w = window.open("about:blank", "_blank");
-    if (!w) { alert("Popup blocked"); return; }
-    w.document.open(); w.document.write(document.documentElement.outerHTML); w.document.close();
-  };
-
-  document.addEventListener("keydown", (ev) => {
-    if (ev.key === "Escape" && $("frameWrap").classList.contains("open")) $("frameWrap").classList.remove("open");
-    if (ev.ctrlKey && ev.shiftKey && ev.code === "KeyZ") $("frameWrap").classList.remove("open");
-  });
 
   function renderGames(filter) {
     const q = (filter || "").toLowerCase().trim();
-    const grid = $("gamesGrid"); grid.innerHTML = "";
+    const grid = $("gamesGrid");
+    grid.innerHTML = "";
     GAMES.filter((g) => !q || g.title.toLowerCase().includes(q)).forEach((g) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "game-card";
       b.innerHTML = "<img loading='lazy' alt='' /><span></span>";
-      const img = b.querySelector("img"); img.src = g.image; img.onerror = () => { img.style.background = "#222"; };
+      b.querySelector("img").src = g.image;
       b.querySelector("span").textContent = g.title;
       b.onclick = () => {
         document.querySelector('.nav-item[data-view="home"]').click();
-        $("address").value = g.link;
-        navigateTo(g.link);
+        openUrl(g.link);
       };
       grid.appendChild(b);
     });
@@ -509,18 +513,22 @@
   renderFavs();
   renderGames("");
 
-  if (location.protocol === "file:") {
-    showError("Purge needs a local server (not file://). No sw.js file.", "python -m http.server 8080 → http://localhost:8080/purge.html (no sw.js)");
+  // YOUR goto support
+  const goto = new URL(location.href).searchParams.get("goto");
+  if (goto) {
+    history.replaceState(null, "", location.pathname);
+    address.value = goto;
+    registerSW()
+      .then(() => {
+        if (!navigator.serviceWorker.controller) {
+          return new Promise((resolve) =>
+            navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true })
+          );
+        }
+      })
+      .then(() => navigate(goto))
+      .catch((err) => showErrorScreen(err.message, err.stack));
   }
-
-  try {
-    const goto = new URL(location.href).searchParams.get("goto");
-    if (goto) {
-      history.replaceState(null, "", location.pathname);
-      $("address").value = goto;
-      navigateTo(goto);
-    }
-  } catch (_) {}
   </script>
 </body>
 </html>
